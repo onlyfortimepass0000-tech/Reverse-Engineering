@@ -10,7 +10,7 @@ Date: 19 Dec 2026.
 
 ## 0. One-paragraph summary
 
-Ruzuku is a small, long-running (since 2011, founder-led) all-in-one platform for coaches and educators to build, sell and teach cohort-style online courses. Its pitch is "zero transaction fees, unlimited courses, community and live sessions built in, and humans or AI answering instantly". Two plans are sold (Core $99/mo, Pro $199/mo) plus a free tier capped at 5 students. Under the hood it is a **multi-tenant white-label course engine**: a Preact-style single-page app, a typed RPC API of about 538 calls in 70 groups, Stripe Connect and PayPal for money, BigBlueButton or Zoom for live sessions, HLS video with AI transcription, and a hidden, not-yet-sold email-automation and scheduling layer. It is a content-led SEO machine too: **987 public URLs, 750 of them guides.**
+Ruzuku is a small, long-running (since 2011, founder-led) all-in-one platform for coaches and educators to build, sell and teach cohort-style online courses. Its pitch is "zero transaction fees, unlimited courses, community and live sessions built in, and humans or AI answering instantly". Two plans are sold (Core $99/mo, Pro $199/mo) plus a free tier capped at 5 students. Under the hood it is a **multi-tenant white-label course engine**: a Preact-style single-page app, a typed RPC API of about 536 calls in 70 groups, Stripe Connect and PayPal for money, BigBlueButton or Zoom for live sessions, HLS video with AI transcription, and a hidden, not-yet-sold email-automation and scheduling layer. It is a content-led SEO machine too: **987 public URLs, 750 of them guides.**
 
 ---
 
@@ -139,7 +139,7 @@ The client builds calls dynamically: `api.<group>.<method>(arg)` becomes `/rpx/<
 - Methods whose name starts with `get` go out as **GET** with the argument as `?arg=<url-encoded JSON>`; everything else is a **POST** with a JSON body. A short allow-list of `get…` names is forced to POST because their arguments are large or sensitive (current user, integrations, sign-in links, meeting join URL, calendar settings).
 - Every request sends a `csrf` header read from a `<meta name="csrf">` tag.
 - Replies are JSON with a revival step (so date strings become Date objects).
-- 70 groups, **538 distinct methods** are called from the client. The full list is in the Appendix. It is not a documented public API; the official integration surface is Zapier.
+- 70 groups, **about 536 distinct methods** (538 pattern matches) are called from the client. The full list is in the Appendix. It is not a documented public API; the official integration surface is Zapier.
 
 Group sizes (top): mail 62, courses 35, ruzcal 28, assessments 22, admin 22, support 22, auth 20, supportAdmin 19, mediaManager 19, meetings 18, upsells 17, courseAccess 16, tenants 14.
 
@@ -338,4 +338,4 @@ Counts are distinct `group.method` calls found in the shipped JavaScript. Names 
 | `search` | 1 | `getCourseSearch` |
 | `until` | 1 | `adjust` |
 
-The group `value` (one call, `toLowerCase`) is a false match and is excluded. Groups whose screens are staff-gated in the code: `admin`, `supportAdmin`, `billingAdmin`, and the `mail` workspace (see 6.10).
+The group `value` (one call, `toLowerCase`) is a false match and is excluded; `until.adjust` is probably one too, so the true total is about 536. Groups whose screens are staff-gated in the code: `admin`, `supportAdmin`, `billingAdmin`, and the `mail` workspace (see 6.10).
