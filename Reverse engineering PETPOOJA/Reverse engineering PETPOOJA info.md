@@ -2,17 +2,17 @@
 
 Date: 23 Dec 2026. Target: Petpooja, the restaurant billing (POS) platform.
 
-**Method.** Public material only: petpooja.com and blog sitemaps, the public login page of `billing.petpooja.com` with its scripts and response headers, Google Play listings, the public trust portal, job posts, press reports, and a third-party mirror of the partner API spec (the official docs page was down all session). No account, no login, no call to any Petpooja API.
+**Method.** Public material only: every English product page on petpooja.com, selected blog guides, one Petpooja product webinar (auto transcript), the public login page of `billing.petpooja.com` with its scripts and headers, Google Play listings, the trust portal, job posts, press, and a third-party mirror of the partner API spec (the official docs page stayed down). No account, no login, no call to any Petpooja API.
 
-**Not done on purpose.** The Android and desktop apps were **not decompiled**. Petpooja's terms forbid reverse engineering the app.
+**Not done on purpose.** The Android and desktop apps were **not decompiled**: Petpooja's terms forbid reverse engineering. So code, database design and the calls the apps make are not covered.
 
-**Tags.** `[SEEN]` read directly. `[INFERRED]` my reading of the evidence. `[CLAIM]` Petpooja's own number, not checked. `[3RD-PARTY]` press or a mirror, not Petpooja. `[UNKNOWN]` could not be established.
+**Tags.** `[SEEN]` read directly. `[INFERRED]` my reading of the evidence. `[CLAIM]` Petpooja's own number, not checked. `[3RD-PARTY]` press or a mirror. `[OLD]` from the webinar, likely 2021-22 judging by its client count. `[UNKNOWN]` not established.
 
 ---
 
 ## 0. One-paragraph summary
 
-Petpooja is the billing counter of Indian restaurants. A cloud POS with an offline mode sits at the centre; every order, from the table, the counter or Swiggy and Zomato, goes through it. Around that core it sells a **marketplace of add-ons** (kitchen screen, waiter app, kiosk, loyalty, payments, loans, hardware) and is now spreading into payroll, tasks and GST invoicing as an "operating system for businesses". The moat is not the software screens. It is the **integrations, the offline billing, the hardware support and the ground sales and support force**.
+Petpooja is the billing counter of Indian restaurants. A POS with an offline mode sits at the centre; every order, from the table, the counter, a kiosk, a QR code, Swiggy or Zomato, goes through it. Around that core it sells inventory, a marketplace of add-ons (kitchen screen, waiter app, kiosk, loyalty, marketing, payments, loans, hardware) and now payroll, tasks and GST invoicing. The moat is not the screens. It is the **integrations, offline billing, hardware support and the sales and support force**.
 
 ---
 
@@ -22,201 +22,283 @@ Petpooja is the billing counter of Indian restaurants. A cloud POS with an offli
 |---|---|
 | Legal name | Prayosha Food Services Pvt. Ltd. `[SEEN]` |
 | Base | Ahmedabad |
-| Founders | Parthiv Patel (CEO), Apurv Patel (CSO) `[SEEN]` |
-| History `[SEEN, About page]` | 2011 started as a B2B food-delivery idea; 2013 cloud POS; 2017 offline mode; 2020 UAE and South Africa; 2023 Payroll; 2024 Tasks; 2025 Invoice |
+| Founders | Parthiv Patel (CEO), Apurv Patel (CSO) |
+| History `[SEEN]` | 2011 started as a B2B food-delivery idea; 2013 cloud POS; 2017 offline mode; 2020 UAE and South Africa; 2023 Payroll; 2024 Tasks; 2025 Invoice |
 | Staff | "1000+" `[CLAIM]` |
-| Funding | Series C of ₹137 crore led by Dharana Capital, Sept 2025; about ₹185 crore raised in total `[3RD-PARTY]` |
+| Funding | Series C of ₹137 crore led by Dharana Capital, Sept 2025; about ₹185 crore in total `[3RD-PARTY]` |
 | Revenue | About ₹102 crore in FY25 `[3RD-PARTY, one aggregator, unverified]` |
-| Scale | Petpooja's own pages say 52,000+, 75,000+, 1,00,000+, 1,20,000+ and 1,50,000+ outlets or businesses `[CLAIM, inconsistent]` |
-| Countries | India, UAE, South Africa; site pages also for Singapore, Malaysia, Thailand, US, Canada |
-| Goal stated | 10 lakh businesses by 2030 |
+| Scale | Own pages say 52,000+, 75,000+, 1,00,000+, 1,20,000+ and 1,50,000+; also "60 lakh+ bills a day" `[CLAIM, inconsistent]` |
+| Countries | India, UAE, South Africa; pages also for Singapore, Malaysia, Thailand, US, Canada |
 
 ---
 
-## 2. Money: how they earn
+## 2. Money
 
-| Stream | Detail |
-|---|---|
-| Subscription per outlet | **Core $50, Growth $95, Scale $135** a month, billed yearly, as shown to a US visitor `[SEEN]`. India prices are not published ("contact us") |
-| Add-ons | Sold on top of the plan, each with its own activation inside the product (section 5.6) |
-| Payments | "Petpooja Pay" with Razorpay, Axis and Bijlipay, and a POS-on-Paytm-device product ("Petpooja GO") |
-| Lending | Loan partners are listed as add-ons (section 5.6) `[INFERRED: referral income]` |
-| Hardware | Printers, terminals, kiosks, calling devices, digital displays |
-| Other software | Attendo (payroll), Stepwise (tasks), Petpooja Invoice |
+### 2.1 How a restaurant is priced
+Two choices, billed **per outlet per year** `[SEEN]`:
 
-**Reseller program** `[SEEN]`: register, refer a restaurant, earn **15%** on the sale, paid within 10 to 12 days of onboarding. Asks for Aadhaar, PAN, cancelled cheque, email, business details and a GST number. Existing Petpooja users get ₹500 per referral. Whether the 15% repeats on renewal is `[UNKNOWN]`.
+1. **Build** (which POS app, section 4).
+2. **Tier** on top:
+   - *Basic:* whatever the build includes.
+   - *Growth:* adds marketplace services (on Electron and Local, pick any five; Android and Lite get what their build supports).
+   - *Scale:* every service that build can reach.
 
-Which feature sits in which plan could not be read from the pricing page `[UNKNOWN]`.
+- To a US visitor the pricing page shows **Core $50, Growth $95, Scale $135** a month, billed yearly.
+- **Rupee prices are not published.** An older webinar mentions a basic bundle of about ₹10,000 a year (about ₹800 a month) `[OLD]`.
+- **No free trial** of the POS; a demo is the way to see it.
+
+### 2.2 Other income
+Add-ons, hardware (printers, terminals, kiosks, calling devices), "Petpooja Pay" and "Petpooja GO" (POS on a Paytm device), loan partners `[INFERRED: referral income]`, ads and influencer services inside Marketing Manager, and the other software (Attendo, Stepwise, Invoice).
+
+### 2.3 Reseller program `[SEEN]`
+Register, refer a restaurant, earn **15%** on the sale, paid 10 to 12 days after onboarding. Needs Aadhaar, PAN, cancelled cheque, email, business details and GST number. Existing users get ₹500 per referral. Whether 15% repeats on renewal is `[UNKNOWN]`.
+
+### 2.4 Contract terms worth knowing `[SEEN]`
+- SLA: **99.5% monthly uptime** target; escalation: support (reply in 12 business hours), General Manager (24), Vice President. Only the support email counts.
+- Fees are paid in advance and are non-refundable unless agreed in writing (the policy page is labelled for customers outside India).
 
 ---
 
-## 3. The product family
+## 3. Product family
 
-| Product | What it is `[SEEN]` |
+| Product | What it is |
 |---|---|
-| Petpooja POS (desktop) | Built with **Electron** (named in their security scope) |
-| Petpooja POS (Android) | Redesigned app, updated 15 Dec 2026, 500+ downloads: billing, KOT, online orders, stock, printers |
-| Merchant app | Owner's live sales view. 5 lakh+ downloads, 4.8 stars from 27,200 ratings |
-| Captain app | Waiters take orders at the table, works with the POS |
-| Kitchen display, Token display | Screens for kitchen and pickup |
-| Self-service kiosk, Scan and order, Restaurant website | Customer orders themselves |
-| Reservation manager | Bookings from Zomato Dining, District, EazyDiner, phone, walk-ins |
-| Purchase manager | Buying and vendors; compares prices across platforms |
+| POSS (four builds) | Billing, section 4 |
+| Merchant app | Owner's live sales view; 5 lakh+ downloads, 4.8 stars from 27,200 ratings |
+| Captain app | Table-side ordering |
+| Kitchen display, Token display, Kiosk, Scan and order, Calling device, Digital display | Front and back of house add-ons |
+| Table Reservation Manager | Bookings |
+| Purchase Manager | Buying and price comparison |
+| Petpooja Purchase | Reads vendor invoices and syncs to Tally or ERP |
+| Marketing Manager | Campaigns, ads, loyalty, reviews |
+| Tweetoo | Food marketing graphics app `[OLD]` |
 | Invoice and Invoice POS | GST billing for retail and B2B |
-| Attendo (Admin, Employee, Face) | Payroll and attendance, formerly Petpooja Payroll |
-| Stepwise | Tasks, formerly Petpooja Tasks |
-| Others in the store | Petpooja Track (field force), Munshi |
+| Attendo (was Payroll) | Attendance hardware plus payroll; claims 40,000+ businesses; now on attendohr.com |
+| Stepwise (was Tasks) | Checklists with photo proof, AI checking, geofencing, WhatsApp reminders |
 
 ---
 
-## 4. Feature map of the POS
+## 4. The four POS builds `[SEEN, Petpooja's July 2026 guide]`
 
-- **Billing:** 3-click bill, quick bill by name or short code, barcode, split and merge, part payments, dues, advance orders, discounts, coupons, taxes, packaging and delivery charges, digital bill, UPI QR on the bill, item names in local languages.
-- **Orders:** dine-in, takeaway, delivery, table view, running orders, kitchen tickets split by category, item instructions.
-- **Menu:** categories, variations, add-ons, combos, price and discount control, online menu and availability.
-- **Inventory:** stock levels, automatic deduction on each sale, low-stock alerts, day-end stock report, purchases.
-- **Multi-outlet:** central kitchen, one login for all branches, unlimited terminals and user rights.
-- **Money control:** day-end closing, expenses, withdrawals, outstanding balances, aggregator payout reconciliation.
-- **Customers:** built-in CRM, loyalty wallet, SMS and WhatsApp messages, feedback (tablet app, SMS link, QR on the bill).
-- **Reports:** 80+ reports, custom dashboards.
-- **Works on:** Windows, Android, iOS; Bluetooth, USB, Wi-Fi, LAN and dot-matrix printers `[SEEN, FAQ]`.
+| | Lite | Android POS | Local | Electron |
+|---|---|---|---|---|
+| Runs on | Any Android phone | Android 7"+ or all-in-one | PC plus a local server | PC, laptop, terminal |
+| Data lives | Cloud | Cloud | **Your own server** | Cloud |
+| Offline billing | No | 5 days | 5 days | 5 days |
+| Multiple terminals and outlets | No | No | Yes | Yes |
+| Tables | No | Basic | Full | Full |
+| Inventory | No | Partial | Offline stock only | Full (purchase, recipes, wastage) |
+| Captain app and kitchen screen | No | No | Yes | Yes |
+| Delivery apps | Zomato, Swiggy + 4 | Most | Zomato, Swiggy + more | All 15+ |
+| Tally sync | No | Yes | No | Yes |
+| Best for | One takeaway counter | Small cafe | Owners who want data on site | Most restaurants and chains |
+
+Menu structure and cloud account are shared, so moving up is a licence change, not a fresh install (except into Local, which is a fresh setup).
+
+### 4.1 How "Local" works
+- A **Bridge Server** with its own database runs on a Windows 11+ computer in the outlet (i5 or i7, SSD required, UPS). Guidance: up to 25 outlets on i5 with 8 GB; 25 to 50 on i7 with 16 GB+.
+- One **Master Billing Station** connects to it; other counters, kitchen screen and captain devices connect through the master over the outlet's own network (port 7000). The POS app runs on Windows or Mac.
+- **Stays on site:** bills, KOTs, reports. **Comes down from the cloud:** menu, settings, Zomato and Swiggy orders.
+- Scheduled backups daily, weekly or monthly to the owner's own drive.
+- **Missing on Local:** Petpooja Loyalty, WhatsApp CRM, Dynamic Reports.
+- Petpooja also says you can see sales from your phone. How that works if data stays on site is `[UNKNOWN]`.
 
 ---
 
-## 5. How it works, piece by piece
+## 5. Module by module
 
-### 5.1 The billing loop
-```
-Order (table / counter / phone / Swiggy / Zomato / own website)
-  -> kitchen ticket (printer or kitchen screen)
-  -> bill (taxes, discounts, split)
-  -> payment (cash, card, UPI)
-  -> stock deducted by recipe, customer record updated
-  -> day-end closing -> reports on the owner's phone
-```
+### 5.1 Billing
+- 3-click bill; quick bill by item name or short code; barcode; touchscreen or keyboard.
+- Split bill, merge tables, part payments, dues, advance orders.
+- Custom bill format with logo and dynamic UPI QR; e-bill to the customer's phone; item names in local languages (18+ Indian languages).
+- Tables grouped into areas, each with its own menu and tax rates; colour-coded status (free, seated, billed, blocked).
+- One master with several billing counters; **a separate KOT printer per kitchen station**.
+- Screen locks after 10 to 15 minutes idle `[OLD]`.
 
-### 5.2 Offline first
-Billing continues without internet for **up to 5 days** and syncs to the cloud afterwards `[SEEN, Android POS listing]`. This is the feature they date to 2017 and lead with. How the local store and conflict handling work is `[UNKNOWN]`.
+### 5.2 Discounts `[OLD]`
+- Coupon codes limited by date and time window, category or item, order type, and a maximum discount.
+- Open percentage discounts only for staff given that right.
+- Tag a customer as "favourite" and they get a set discount on every visit.
 
-### 5.3 Aggregator orders
-Swiggy, Zomato and others arrive in the POS. Staff accept and set preparation time there; item and outlet availability is switched from the same place; a reconciliation add-on matches payouts against POS orders.
+### 5.3 Staff rights (fraud control)
+Per-login rights: block cancelling bills or KOTs, reprinting, discounting, editing after print, changing taxes, seeing reports. A franchise owner can be limited to their own outlets. Settings changes such as auto-accept are logged.
 
-### 5.4 Partner API (the "online ordering" API)
+### 5.4 Menu
+Categories, variations, add-ons, combos, short codes, several menus with their own prices, dynamic pricing. **One on/off toggle** removes a sold-out item from counter, kiosk and delivery apps together. Chains make a change once and **push it to selected outlets**, with a tracking screen showing how far each push got.
+
+### 5.5 Online orders
+- Swiggy, Zomato, ONDC and others arrive in the POS; edit prices, images, items and availability for them from the dashboard.
+- **Auto-accept** with a timer and auto-cancel.
+- **Food-ready reminder** for orders waiting longer than a set time.
+- Riders from Shadowfax, Pidge and Dunzo can be assigned `[OLD]`.
+
+### 5.6 Payout reconciliation
+You hand over Zomato and Swiggy payout reports; it lists **matched orders, status mismatches** (delivered vs cancelled), **amount differences** (tax, discount, rounding), **orders missing on either side**, and commission and discount per order.
+
+### 5.7 Inventory
+Central kitchen (request, supply, return damaged stock); raw materials with low-stock and expiry alerts; **multi-stage recipes** that deduct stock on each sale; purchase orders to suppliers or the central kitchen; bill payments; a supplier master; a daily closing tracker with a calendar of missed days; cost-of-goods chart; a catalogue of 50 lakh+ raw materials `[CLAIM]`.
+
+### 5.8 Purchase Manager
+Live price comparison across Hyperpure, DMart and your own vendors (upload their rate card), a "best match" cart, one-tap reorder; purchases appear in inventory within about two hours.
+
+### 5.9 Captain app
+Android phones and tablets; syncs with the POS; **works offline**; AI upsell suggestions; settle by cash, UPI or contactless card under ₹5,000.
+
+### 5.10 Kitchen and pickup screens
+- Kitchen display: single tickets plus a combined item list, per station, mark ready or out of stock; Android or Windows.
+- Token display: Android TV, voice alert, Swiggy and Zomato OTP check-in for riders, works offline.
+
+### 5.11 Guest self-service
+- **Scan and order:** table QR, menu opens with no app, an OTP confirms, the KOT reaches the kitchen.
+- **Kiosk:** floor or wall; UPI, card or counter (a pay-at-counter order reaches the kitchen only after payment); upsell prompts. Claims 2x faster checkout and 28% higher order value `[CLAIM]`.
+- **Calling device:** four buttons (water, waiter, bill, cancel), over Wi-Fi to POS, captain app or TV; 15 to 20 days per charge; 20 m range.
+- **Website:** built by Petpooja in under 30 minutes, orders into the POS, own payment gateway (Razorpay), no aggregator commission.
+
+### 5.12 Reservations
+Zomato Dining, District, EazyDiner, own link, phone and walk-ins in one list; assigns tables; frees them when the bill settles; saves the guest to the CRM.
+
+### 5.13 Customers, loyalty, marketing
+- **CRM:** one record per customer from counter, online, website and captain app; labels, notes, history, blacklist. Campaigns: add channel, make segment, send.
+- **Loyalty wallet:** points and cashback, timed campaigns, top-up by cash, card or UPI, expiry, **OTP to redeem**, SMS on credit.
+- **Marketing Manager:** WhatsApp templates and welcome, birthday and return journeys; ads on Meta, Snapchat and OTT; influencer partnerships; e-bill links to feedback and points; referrals; segmentation; Google, Zomato and Swiggy reviews in one place with AI-drafted replies; one dashboard for ad return, new vs returning, read rates, ratings, points, referrals.
+- **Feedback:** tablet app, SMS link or QR on the bill; custom questions; collects birthdays; bad feedback alerts the biller.
+- **SMS:** own sender ID, message packs.
+
+### 5.14 Day end
+Count cash by denomination, match card and UPI totals to the terminal batch and UPI account, log expenses, explain gaps, lock the day. Summary in under 5 minutes `[CLAIM]`. The Android app can close a day by hand for outlets open past midnight.
+
+### 5.15 Reports
+**94 named reports in eight groups** (orders, items, categories, customers, discounts and more), live "Dynamic Reports" dashboards (not on Local), head-office views by city and zone.
+
+### 5.16 AI features (six, live today) `[SEEN]`
+| Tool | What it does |
+|---|---|
+| Ask Me Anything | Plain-language questions about your own sales, in the dashboard |
+| AI Inventory Agent | Keeps stock levels updated |
+| Captain upsell | Suggests items at the table |
+| AI Restaurant Report | Day-wise report |
+| Purchase Manager | Price comparison and reorder |
+| Petpooja Purchase | Turns vendor invoices into data |
+
+Counts they publish: 200+ features in nine modules; 120+ marketplace services; integrations stated as 70+, 150+ and 200+ on different pages; 4 desktop and 11 mobile apps.
+
+---
+
+## 6. Partner API
 `[3RD-PARTY mirror of the official spec, version 2.1.0. Official page: onlineorderingapisv210.docs.apiary.io]`
 
 | Call | Purpose |
 |---|---|
-| `POST /mapped_restaurant_menus` | Fetch a restaurant's full menu: order types, categories, items, variations, add-on groups, attributes, taxes, discounts, stock flag, combos |
+| `POST /mapped_restaurant_menus` | Full menu: order types, categories, items, variations, add-on groups, attributes, taxes, discounts, stock flag, combos |
 | `POST /save_order` | Push an order into the POS |
-| Partner `callback_url` | Petpooja calls it with status: accepted, rejected, food ready |
-| Partner push-menu endpoint | Petpooja sends the full menu when it changes |
-| Item stock and store on/off | Exist, but exact paths are not fully published `[UNKNOWN]` |
+| Partner `callback_url` | Petpooja sends status: accepted, rejected, food ready |
+| Partner push-menu endpoint | Receives the full menu when it changes |
+| Item stock and store on/off | Exist; exact paths not fully published `[UNKNOWN]` |
 
-- Two AWS API Gateway addresses in Singapore (`ap-southeast-1`), one for menu, one for orders.
-- Access needs an app key, app secret and access token, plus a restaurant ID. You get them by **emailing support**: there is no self-serve signup.
-- Menu calls send the keys as headers; the order call sends them **inside the request body**.
-- Order fields worth noting: `gst_liability` per item (who pays the GST, restaurant or aggregator `[INFERRED]`), `ondc_bap` (ONDC network), `otp`, `urgent_order`, `collect_cash`, `table_no`, `no_of_persons`, `min_prep_time`.
-- Third-party code on GitHub also uses sales and purchase export calls on `api.petpooja.com`. These are not in the published spec `[3RD-PARTY, unverified]`.
-
-### 5.5 Login
-Mobile number or email with a country code (+91 by default), or Google sign-in. Protected with CakePHP's form tokens `[INFERRED]`.
-
-### 5.6 The add-on marketplace, the real business map
-The login page ships a configuration list of **173 add-on entries** to every visitor, before sign-in `[SEEN]`. Each has a details screen and an activation action. It shows what Petpooja sells or connects to:
-
-- **Ordering and delivery:** Zomato, Swiggy, Uber Eats, Talabat, Careem, Keeta, Noon Food, GrabFood, foodpanda, ONDC, magicpin, Dineout, DotPe, Shadowfax, Pidge.
-- **Loyalty and marketing:** Petpooja's own loyalty, **Reelo**, eWards, Bingage, One Loyalty, uEngage, vouchers, WhatsApp, SMS, feedback.
-- **Payments:** Paytm, HDFC swipe, virtual wallet, Petpooja Pay (Razorpay, Axis, Bijlipay), Qlub.
-- **Lending:** Petpooja Loan, Tata Capital, Flexi Loans, LoanTap, InCred, Niyogin, GetVantage, Open Capital, Finbii.
-- **Hardware:** Posbank, Posiflex, iMin, Lenovo, Essae weighing scale, weighing scale, Bluetooth printer, digital display, kiosk.
-- **Accounting and compliance:** Tally, Busy, Zoho, e-invoice.
-- **Own plans and services:** POS Growth, POS Scale, Ultimate, Core, Growth and Scale bundles, training, Hyperpure purchasing with Zomato.
-
-Full list in the Appendix. Note that Petpooja sells **both its own loyalty and Reelo**.
+- Two AWS API Gateway addresses in Singapore, one for menu, one for orders.
+- App key, app secret, access token and restaurant ID, issued **by emailing support**.
+- Menu calls carry keys in headers; the order call carries them in the body.
+- Order fields: restaurant, customer (name, phone, address, location), order (type, table, persons, charges, taxes, discounts, payment type, prep time, `otp`, `urgent_order`, `collect_cash`, `ondc_bap`), items with variation, add-ons and `gst_liability` (who pays the GST `[INFERRED]`).
+- Third-party code on GitHub also uses sales and purchase export calls on `api.petpooja.com`; not in the published spec `[3RD-PARTY, unverified]`.
 
 ---
 
-## 6. Tech stack
+## 7. The add-on marketplace as a business map
+The login page ships **173 add-on entries** to every visitor before sign-in `[SEEN]`:
+
+- **Ordering and delivery:** Zomato, Swiggy, Uber Eats, Talabat, Careem, Keeta, Noon Food, GrabFood, foodpanda, ONDC, magicpin, Dineout, DotPe, Shadowfax, Pidge.
+- **Loyalty and marketing:** own loyalty, **Reelo**, eWards, Bingage, One Loyalty, uEngage, vouchers, WhatsApp, SMS, feedback.
+- **Payments:** Paytm, HDFC swipe, virtual wallet, Petpooja Pay (Razorpay, Axis, Bijlipay), Qlub.
+- **Lending:** Petpooja Loan, Tata Capital, Flexi Loans, LoanTap, InCred, Niyogin, GetVantage, Open Capital, Finbii.
+- **Hardware:** Posbank, Posiflex, iMin, Lenovo, Essae and other weighing scales, Bluetooth printer, digital display, kiosk.
+- **Accounting and compliance:** Tally, Busy, Zoho, e-invoice.
+- **Own plans and services:** POS Growth and Scale, Ultimate, training, Hyperpure purchasing with Zomato.
+
+Full list in the Appendix.
+
+---
+
+## 8. Tech stack
 
 | Layer | Finding |
 |---|---|
-| Marketing site | nginx behind CloudFront; images through Gumlet `[SEEN]` |
-| Blog | Static files on S3 and CloudFront `[SEEN]` |
-| Owner dashboard | Server-rendered PHP, **CakePHP** form tokens `[INFERRED]`, jQuery 3.7.1, Bootstrap 5, Swiper, CryptoJS; static files on `billingcdn.petpooja.com` |
+| Marketing site | nginx behind CloudFront; images through Gumlet |
+| Blog | Static files on S3 and CloudFront |
+| Owner dashboard | Server-rendered PHP with **CakePHP** form tokens `[INFERRED]`, jQuery 3.7.1, Bootstrap 5, Swiper, CryptoJS |
 | Services | Job posts ask for PHP (CodeIgniter, Laravel), Node.js and TypeScript with Express, MySQL, MongoDB, AWS `[3RD-PARTY]` |
-| Desktop POS | Electron `[SEEN]` |
+| Desktop POS | Electron |
+| Local build | Own database behind a Bridge Server on Windows |
 | APIs | AWS API Gateway, Singapore `[3RD-PARTY]` |
-| Cloud | AWS (India) as a listed sub-processor; Google Cloud also appears in controls `[SEEN]` |
-| Payments in the dashboard | Razorpay, Cashfree, PhonePe, Paytm `[SEEN, security header]` |
-| WhatsApp | AiSensy is allowed in the dashboard `[INFERRED: WhatsApp provider]` |
-| Analytics and support | PostHog, CleverTap, Contentsquare, Hotjar, Google Analytics, Meta, Zoho SalesIQ chat, Looker Studio dashboards, Google Maps `[SEEN, security header]` |
+| Cloud | AWS (India) listed as sub-processor; Google Cloud also in controls |
+| Dashboard payments | Razorpay, Cashfree, PhonePe, Paytm `[security header]` |
+| WhatsApp | AiSensy allowed in the dashboard `[INFERRED provider]` |
+| Analytics and support | PostHog, CleverTap, Contentsquare, Hotjar, Google Analytics, Meta, Zoho SalesIQ, Looker Studio, Google Maps |
 
 ---
 
-## 7. Security and compliance
+## 9. Security, data and compliance
 
-- **Certifications:** SOC 1, SOC 2 and ISO 27001:2022 `[SEEN, trust portal]`.
-- **Sub-processors:** AWS (India), Google, Cloudflare, Atlassian, HubSpot, Sectigo (US).
-- **Bug reporting:** a vulnerability program with safe harbour for good-faith researchers; `security@petpooja.com`. It bans public disclosure without written permission.
-- **Observations, nothing tested:**
-  - The production security header still lists a staging file server and a sandbox payment address. Minor.
-  - The Android POS data-safety form says **no user data is collected**, while its listing says bills sync to the cloud. Google counts data sent off the device as collected, so the form looks inaccurate `[my reading]`.
-
----
-
-## 8. How they get customers
-
-- **Field sales and demos:** every product page ends in "Book a Demo"; "200+ cities" ground presence `[CLAIM]`.
-- **SEO at scale:** the blog sitemap has about 1,600 pages: 912 posts, 430 glossary entries, 143 templates, 76 free calculators (food cost, cloud kitchen profit, GST and more).
-- **Reseller program:** 15% commission.
-- **Partners:** POS migration done for you, aggregator setup moved over.
-- **Support:** 24x7 phone support is a headline promise.
+- **Certifications:** SOC 1, SOC 2, ISO 27001:2022 `[SEEN, trust portal]`.
+- **Sub-processors:** AWS (India), Google, Cloudflare, Atlassian, HubSpot, Sectigo.
+- **Bug reporting:** program with safe harbour, `security@petpooja.com`; public disclosure needs written permission.
+- **Data rights, important for owners:** the website terms grant Petpooja a "perpetual, irrevocable, nonexclusive, royalty-free" right to use "Your Content" "for any purpose including API partnerships with third parties", and define that content to include **customer information** and table data. Whether a signed restaurant agreement overrides this is `[UNKNOWN]`. Ask before relying on either reading.
+- **Observations, nothing tested:** the production security header still lists a staging file server and a sandbox payment address (minor). The Android POS data-safety form says no user data is collected, although bills sync to the cloud `[my reading: the form looks inaccurate]`.
 
 ---
 
-## 9. Weak spots
+## 10. How they get customers
+- Demos and field sales; "200+ cities" on the ground `[CLAIM]`.
+- About 1,600 blog pages: 912 posts, 430 glossary entries, 143 templates, 76 free calculators.
+- Reseller program (15%), webinars, free months of add-ons `[OLD]`.
+- Setup done for you: menu and aggregator migration.
 
-- **Support and reliability complaints** in recent app reviews: lag, unexpected data on screen, extra charges for changes, calls not answered. The average is still 4.8.
-- **Opaque India pricing.**
-- **Numbers that disagree** across their own pages.
-- **Closed API:** partners need manual approval.
+## 11. Weak spots
+- Recent app reviews: lag, unexpected data on screen, extra charges for changes, calls not answered (average still 4.8).
+- Hidden rupee pricing; no free trial.
+- Features split across four builds, so buyers can pick one that lacks what they need later.
+- Numbers that disagree between pages.
+- Partner access needs manual approval.
 
----
+## 12. Easy and hard to copy
+**Easy:** basic billing screen, menu editor, table view, day-end summary, owner dashboard, coupon rules, staff rights.
+**Medium:** KOT printing and kitchen screens, recipe-based inventory, multi-outlet menu push, GST invoicing, payout reconciliation.
+**Hard:** offline billing with safe sync, delivery-app integrations (they need the apps' approval), 120+ partner connections, hardware across devices, field sales and support.
 
-## 10. Easy and hard to copy
-
-**Easy:** a basic billing screen, menu editor, table view, daily reports, owner's mobile dashboard.
-**Medium:** kitchen tickets and printer support, inventory with recipes, multi-outlet, GST invoicing.
-**Hard:** reliable offline billing with sync, Swiggy and Zomato integrations (they need the aggregators' approval), 200+ partner connections, hardware across many devices, on-ground sales and 24x7 support.
-
-**Verdict: do not build a POS.** It is a support and integration business, not a software weekend project.
-
----
-
-## 11. Is it interlinkable and useful for us?
-
-1. **Resell it (quickest).** 15% on each restaurant you bring, no product to build. Pair it with the **Reelo partner program**: billing from Petpooja, repeat customers from Reelo, setup and campaigns from your agency. Reelo already connects to Petpooja.
-   - Watch the conflict: Petpooja also sells its own loyalty add-on.
-2. **Build beside it, not against it.** Owners get 80+ reports but few answers. A WhatsApp summary that says "what changed today and what to do" is a small product on top. It needs data access that Petpooja must grant, or a manual CSV upload to start.
-3. **Copy the growth method.** Free calculators, templates and a glossary bring restaurant owners in. The same pattern fits ATOMZ for any local-business niche.
-4. **Links to earlier work:** the Reelo teardown (partner route), ListKit research (reaching owners), Remotion (campaign videos).
+**Verdict: do not build a POS.**
 
 ---
 
-## 12. Not verified or unknown
-- India price list, plan-by-feature breakdown, renewal commission. `[UNKNOWN]`
-- Database design, sync method, desktop app internals. `[UNKNOWN]` (apps not opened)
-- Current official API spec; the mirror may be out of date.
-- Revenue, churn, paying outlet count. `[UNKNOWN]`
-- Anything behind login.
+## 13. Is it useful for us?
 
-## 13. Sources
-- https://www.petpooja.com (product, pricing, marketplace, reseller, about, security, terms) and https://blog.petpooja.com sitemaps
-- https://billing.petpooja.com (login page only)
-- https://trust.petpooja.com
+1. **Resell it.** 15% on each restaurant, no product to build.
+2. **Reelo overlap, corrected.** Petpooja's own Marketing Manager already does WhatsApp campaigns, loyalty, referrals, segments and review replies. Pitching Reelo to a Petpooja restaurant means competing with Petpooja's upsell. Sell the **service of running campaigns** and use whichever tool the client has.
+3. **Payout reconciliation** is a clear, painful problem. A simple spreadsheet-in, mismatch-list-out service could be offered to restaurants on any POS `[INFERRED: demand not tested]`.
+4. **Insights bot, corrected.** Petpooja already has "Ask Me Anything". What is left is pushing a short daily message to owners who never open a dashboard.
+5. **Copy the growth method:** free calculators, templates and a glossary for any niche ATOMZ targets.
+
+---
+
+## 14. Still not known
+- Rupee prices today, renewal commission.
+- Database design, sync and conflict rules, app internals (apps not opened).
+- Dashboard screens first hand (login needed). The webinar describes them, but it is old.
+- Current official API spec and the stock and store calls.
+- Revenue, churn, paying outlet count.
+
+To go further without breaking their terms: book a Petpooja demo or buy one outlet licence and record the screens.
+
+## 15. Sources
+- https://www.petpooja.com product pages (billing, inventory, menu, reports, CRM, offline POS, online orders, reconciliation, marketing manager, captain, kitchen display, scan and order, kiosk, calling device, token, reservations, loyalty, feedback, SMS, website, pricing, marketplace, reseller, about, security, terms, privacy, SLA)
+- https://blog.petpooja.com/industry-business-guides/petpooja-pos-types-lite-android-local-electron-comparison/
+- https://blog.petpooja.com/industry-business-guides/petpooja-pos-local-hardware-setup-guide/
+- https://blog.petpooja.com/industry-business-guides/bridge-server-works-inside-pos-local/
+- https://blog.petpooja.com/operations-workflows/must-try-features-petpooja-pos/
+- https://blog.petpooja.com/finance-compliance/restaurant-day-end-report-how-close-and-reconcile/
+- https://www.youtube.com/watch?v=8j5wgMbkiWs (webinar)
+- https://billing.petpooja.com (login page only), https://trust.petpooja.com
 - Google Play: `com.petpooja.pos`, `com.petpooja.billing`
-- https://apis.io/providers/petpooja/ and https://github.com/api-evangelist/petpooja (third-party mirror)
-- Funding: https://yourstory.com/2025/09/dharana-capital-rs-137-crore-funding-round-restaurant-management-startup-petpooja , https://entrackr.com/news/petpooja-raises-155-mn-series-c-at-over-3x-valuation-premium-10512396
+- https://apis.io/providers/petpooja/ (third-party API mirror)
+- https://yourstory.com/2025/09/dharana-capital-rs-137-crore-funding-round-restaurant-management-startup-petpooja
 
 ---
 
